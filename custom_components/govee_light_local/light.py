@@ -257,7 +257,7 @@ class GoveeLight(CoordinatorEntity[GoveeLocalApiCoordinator], LightEntity):
                 return True
         if not super().available:
             return False
-        return dt_util.naive_now() - self._device.lastseen < DEVICE_TIMEOUT
+        return dt_util.utcnow() - self._device.lastseen < DEVICE_TIMEOUT
 
     @property
     @override
@@ -516,16 +516,28 @@ class GoveeLight(CoordinatorEntity[GoveeLocalApiCoordinator], LightEntity):
     @override
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
+        # The first HA state write happens AFTER async_added_to_hass.
+        # HA also runs async_on_remove callbacks if that initial write fails.
+        # Register cleanup here, rather than only in async_will_remove_from_hass.
+        self.async_on_remove(self._remove_device_callback)
         self._device.set_update_callback(self._update_callback)
 
-    @override
-    async def async_will_remove_from_hass(self) -> None:
-        self._device.set_update_callback(None)
-        await super().async_will_remove_from_hass()
+    @callback
+    def _remove_device_callback(self) -> None:
+        # A stale entity must not unsubscribe a replacement that already owns
+        # this device's single upstream callback.
+        if self._device.update_callback == self._update_callback:
+            self._device.set_update_callback(None)
 
     @callback
     def _update_callback(self, device: GoveeDevice) -> None:
-        self.async_write_ha_state()
+        if (
+            self.hass is not None
+            and self.entity_id is not None
+            and device is self._device
+            and device.update_callback == self._update_callback
+        ):
+            self.async_write_ha_state()
 
 
 class GoveeH1270ZoneLight(
@@ -573,7 +585,7 @@ class GoveeH1270ZoneLight(
             return True
         if not super().available:
             return False
-        if dt_util.naive_now() - self._device.lastseen >= DEVICE_TIMEOUT:
+        if dt_util.utcnow() - self._device.lastseen >= DEVICE_TIMEOUT:
             return False
         return self.coordinator.h1270_zone_state_available(
             self._device, self._zone
@@ -874,7 +886,7 @@ class GoveeH1270BackgroundSectionLight(
             return True
         if not super().available:
             return False
-        if dt_util.naive_now() - self._device.lastseen >= DEVICE_TIMEOUT:
+        if dt_util.utcnow() - self._device.lastseen >= DEVICE_TIMEOUT:
             return False
         return (
             self.coordinator.h1270_zone_state_available(
