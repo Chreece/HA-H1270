@@ -17,6 +17,8 @@ An independent Home Assistant custom integration for the Govee H1270, extending 
 
 ## Install after the first validated release
 
+Requires Home Assistant 2026.11.0 or newer (Govee LAN API 3.3.1 or later).
+
 1. Enable LAN Control for the fixture in the Govee app and ensure Home Assistant can reach it on the local network.
 2. In HACS, open the menu, select **Custom repositories**, enter `https://github.com/Chreece/HA-H1270` and choose **Integration**.
 3. Download the released Govee H1270 Local integration and restart Home Assistant.
