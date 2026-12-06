@@ -1,10 +1,18 @@
 {
   "domain": "govee_light_local",
   "name": "Govee H1270 Local",
+  "categories": [
+    "lighting"
+  ],
   "codeowners": [
     "@Chreece"
   ],
   "config_flow": true,
+  "connectivity": [
+    "network",
+    "bluetooth",
+    "cloud"
+  ],
   "dependencies": [
     "bluetooth",
     "frontend",
@@ -18,13 +26,5 @@
   "requirements": [
     "govee-local-api>=3.3.1"
   ],
-  "version": "2026.12.6",
-  "categories": [
-    "lighting"
-  ],
-  "connectivity": [
-    "network",
-    "bluetooth",
-    "cloud"
-  ]
+  "version": "2026.12.6"
 }
