@@ -1,7 +1,7 @@
 name: Validate and publish H1270
 on:
   push:
-    branches: [main, initial-hacs-import]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -31,6 +31,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
+      - name: Check Studio JavaScript syntax
+        run: find custom_components/govee_light_local/www -name '*.js' -print0 | xargs -0 -r -n 1 node --check
       - name: Verify complete Studio, services, translations, and ZIP
         run: python tools/check_package.py
       - uses: actions/upload-artifact@v4
@@ -48,9 +50,22 @@ jobs:
   hacs:
     runs-on: ubuntu-latest
     steps:
-      - uses: hacs/action@main
+      # Topics affect catalog eligibility, not installation from a custom link.
+      # Keep the strict result visible; enforce every other check for releases.
+      - name: Strict HACS catalog validation
+        id: catalog
+        continue-on-error: true
+        uses: hacs/action@main
         with:
           category: integration
+          comment: false
+      - name: Validate custom repository (topics only exempted)
+        if: steps.catalog.outcome == 'failure'
+        uses: hacs/action@main
+        with:
+          category: integration
+          ignore: topics
+          comment: false
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [tests, package, hassfest, hacs]
