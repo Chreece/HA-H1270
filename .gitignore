@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+*.log
+*.zip
+*.btsnoop
+*.pcap*
+.storage/
+secrets.yaml
+config_entry-*.json
+build/
+dist/

@@ -1,0 +1,3 @@
+Govee H1270 Local for Home Assistant
+
+Based on the Govee lights local integration in Home Assistant Core (https://github.com/home-assistant/core/tree/dev/homeassistant/components/govee_light_local), distributed under the Apache License, Version 2.0. Original work is attributed to the Home Assistant contributors. This repository contains independently modified H1270-specific integration code and protocol support. Govee and Home Assistant names identify compatible products and are not an endorsement.
