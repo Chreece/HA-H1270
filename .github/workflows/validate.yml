@@ -16,7 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - name: Recorder regression tests
+      - name: Install exact upstream LAN dependency
+        run: python -m pip install govee-local-api==3.3.1
+      - name: Recorder and LAN dependency regression tests
         run: python -m unittest discover -s tests -v
       - name: Compile integration
         run: python -m compileall -q custom_components/govee_light_local

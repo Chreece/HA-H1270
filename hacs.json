@@ -1,6 +1,6 @@
 {
   "name": "Govee H1270 Local",
-  "homeassistant": "2026.9.0",
+  "homeassistant": "2026.11.0",
   "zip_release": true,
   "filename": "govee_light_local.zip",
   "hide_default_branch": true

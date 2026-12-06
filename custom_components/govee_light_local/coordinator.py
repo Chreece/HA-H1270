@@ -22,6 +22,7 @@ from govee_local_api.light_capabilities import (
     create_with_capabilities,
 )
 from govee_local_api.message import GoveeMessage, PtRealMessage, ScanResponse, StatusMessage
+from govee_local_api.protocol import GoveeControllerProtocol
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -149,7 +150,7 @@ H1270_SCREEN_SYNC_RAZER_GUARD_ATTEMPTS = 3
 H1270_SCREEN_SYNC_RAZER_GUARD_RETRY_DELAY = 0.08
 H1270_SCREEN_SYNC_RAZER_GUARD_TIMEOUT = 0.45
 
-# H1270 isn't known by govee-local-api 2.4.0. These are the capabilities that
+# Keep the H1270 capability profile limited to the controls that
 # have actually been verified through the normal Govee LAN API on this H1270.
 # Do not claim legacy segments/scenes as the 616-pixel matrix.
 GOVEE_LIGHT_CAPABILITIES[H1270_SKU] = create_with_capabilities(
@@ -248,8 +249,12 @@ class H1270AwareGoveeController(GoveeController):
         if device.sku.upper() == H1270_SKU:
             self._send_message(StatusMessage(), device)
 
-    async def _handle_scan_response(self, message: ScanResponse) -> None:
-        await super()._handle_scan_response(message)
+    async def _handle_scan_response(
+        self, message: ScanResponse, addr: tuple, protocol: GoveeControllerProtocol
+    ) -> None:
+        if self._closing:
+            return
+        await super()._handle_scan_response(message, addr, protocol)
         if not message.device:
             return
         device = self.get_device_by_fingerprint(message.device)
@@ -279,7 +284,13 @@ class H1270AwareGoveeController(GoveeController):
         """Send one Razer/DreamView packet over the local UDP channel."""
         self._send_message(H1270RazerMessage(packet), device)
 
-    async def _handle_datagram_received(self, data: bytes, addr: tuple) -> None:
+    async def _handle_datagram_received(
+        self, data: bytes, addr: tuple, protocol: GoveeControllerProtocol
+    ) -> None:
+        # govee-local-api 3.x supplies the receiving interface. Keep its
+        # shutdown and transport-routing semantics for our custom responses.
+        if self._closing:
+            return
         try:
             decoded = json.loads(data)
             inner = decoded.get("msg") or {}
@@ -290,6 +301,14 @@ class H1270AwareGoveeController(GoveeController):
             payload = None
 
         device = self.get_device_by_ip(addr[0])
+        if (
+            device is not None
+            and device.sku.upper() == H1270_SKU
+            and isinstance(payload, dict)
+            and command in ("razer", "status", "devStatus")
+            and protocol.transport is not None
+        ):
+            device.update_transport(protocol.transport)
 
         # H1270 B2 has been observed on the LAN binary channel, but firmware
         # wrappers are not guaranteed to use only cmd="razer". Decode a valid
@@ -337,7 +356,7 @@ class H1270AwareGoveeController(GoveeController):
             )
             return
 
-        await super()._handle_datagram_received(data, addr)
+        await super()._handle_datagram_received(data, addr, protocol)
 
 
 class GoveeLocalApiCoordinator(DataUpdateCoordinator[list[GoveeDevice]]):
@@ -452,7 +471,7 @@ class GoveeLocalApiCoordinator(DataUpdateCoordinator[list[GoveeDevice]]):
             H1270AwareGoveeController(
                 loop=hass.loop,
                 logger=_LOGGER,
-                listening_address=source_ip,
+                listening_addresses=source_ip,
                 broadcast_address=CONF_MULTICAST_ADDRESS_DEFAULT,
                 broadcast_port=CONF_TARGET_PORT_DEFAULT,
                 listening_port=CONF_LISTENING_PORT_DEFAULT,

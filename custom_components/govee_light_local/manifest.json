@@ -6,15 +6,17 @@
   ],
   "config_flow": true,
   "dependencies": [
-    "network",
-    "bluetooth"
+    "bluetooth",
+    "frontend",
+    "http",
+    "network"
   ],
   "documentation": "https://github.com/Chreece/HA-H1270",
   "integration_type": "hub",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/Chreece/HA-H1270/issues",
   "requirements": [
-    "govee-local-api==2.4.0"
+    "govee-local-api==3.3.1"
   ],
   "version": "2026.12.6"
 }
