@@ -1,0 +1,117 @@
+{
+  "config": {
+    "abort": {
+      "no_devices_found": "No Govee LAN devices were found.",
+      "single_instance_allowed": "Govee lights local is already configured."
+    },
+    "step": {
+      "confirm": {
+        "title": "Set up Govee lights local",
+        "description": "Home Assistant found one or more Govee lights with LAN Control enabled. Set up local control?"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Advanced Govee capabilities",
+        "description": "Normal H1270 discovery, state, power, brightness, RGB and color temperature stay on the local LAN. An optional Govee Platform API key can add capabilities not exposed by the public LAN protocol. Screen Sync is configured directly through the H1270 device entities.",
+        "data": {
+          "api_key": "Govee Platform API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "The Govee Platform API key could not be validated."
+    }
+  },
+  "entity": {
+    "light": {
+      "govee_light": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "breathe": "Breathe",
+              "candlelight": "Candlelight",
+              "crossing": "Crossing",
+              "dating": "Dating",
+              "energetic": "Energetic",
+              "movie": "Movie",
+              "none": "None",
+              "romantic": "Romantic",
+              "snowflake": "Snowflake",
+              "sunrise": "Sunrise",
+              "sunset": "Sunset",
+              "twinkle": "Twinkle"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "screen_sync": {
+        "name": "Screen Sync"
+      },
+      "screen_sync_auto_start": {
+        "name": "Screen Sync auto-start"
+      },
+      "screen_sync_lights_unavailable": {
+        "name": "Screen Sync mark lights unavailable"
+      },
+      "draw_mode": {
+        "name": "Draw mode"
+      },
+      "draw_mode_lights_unavailable": {
+        "name": "Draw mode mark lights unavailable"
+      }
+    },
+    "number": {
+      "screen_sync_udp_port": {
+        "name": "Screen Sync UDP port"
+      },
+      "screen_sync_fps": {
+        "name": "Screen Sync FPS"
+      }
+    },
+    "sensor": {
+      "screen_sync_status": {
+        "name": "Screen Sync status",
+        "state": {
+          "stopped": "Stopped",
+          "waiting_for_video": "Waiting for video",
+          "waiting_for_lamp": "Waiting for lamp",
+          "receiving_video": "Receiving video",
+          "starting": "Starting",
+          "error": "Error"
+        }
+      },
+      "screen_sync_source": {
+        "name": "Screen Sync source"
+      },
+      "render_mode": {
+        "name": "Render mode"
+      }
+    },
+    "binary_sensor": {
+      "screen_sync_video": {
+        "name": "Screen Sync video"
+      },
+      "razer_mode": {
+        "name": "Razer mode"
+      }
+    },
+    "button": {
+      "ble_v2_probe": {
+        "name": "Refresh BLE state"
+      }
+    }
+  },
+  "exceptions": {
+    "no_devices_found": {
+      "message": "No Govee LAN devices were found."
+    },
+    "port_in_use": {
+      "message": "UDP port {port} is already in use."
+    }
+  }
+}

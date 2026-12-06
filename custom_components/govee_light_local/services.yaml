@@ -1,0 +1,790 @@
+h1270_sunrise:
+  name: H1270 sunrise / wake-up
+  description: Gradually raise a visual sun through the H1270 and brighten from night colors to daylight over the selected duration.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    duration:
+      required: true
+      default:
+        minutes: 30
+      selector:
+        duration:
+    target_zone:
+      required: true
+      default: both
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+
+h1270_sunshine:
+  name: H1270 sunshine / wake-up
+  description: Alias of H1270 sunrise. Gradually raises the sun and brightens the lamp over the selected duration.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    duration:
+      required: true
+      default:
+        minutes: 30
+      selector:
+        duration:
+    target_zone:
+      required: true
+      default: both
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+
+h1270_sunset:
+  name: H1270 sunset / sleep
+  description: Gradually lower the visual sun from daylight through gold, orange, red and darkness, then turn the selected target off.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    duration:
+      required: true
+      default:
+        minutes: 30
+      selector:
+        duration:
+    target_zone:
+      required: true
+      default: both
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+
+h1270_stop_solar:
+  name: Stop H1270 sunrise/sunset
+  description: Cancel an active H1270 sunrise, sunshine or sunset simulation.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+
+
+h1270_upload_image:
+  name: Upload H1270 image
+  description: Upload a 28x28 RGB PNG to the H1270 matrix.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    path:
+      required: true
+      selector:
+        text:
+    aux_path:
+      required: false
+      selector:
+        text:
+    target_zone:
+      required: true
+      default: main
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+    primary_brightness:
+      required: false
+      default: 100
+      description: Confirmed PRIMARY resource brightness.
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+    aux_effect:
+      required: false
+      default: 4
+      description: Decoded AUX effect enum 0..13.
+      selector:
+        number:
+          min: 0
+          max: 13
+          step: 1
+    aux_speed:
+      required: false
+      default: 76
+      description: AUX speed 0=static, 1..99=increasing speed, 100=special no-visible output.
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+    aux_brightness:
+      required: false
+      default: 100
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+    aux_cycle_ms:
+      required: false
+      default: 10000
+      description: Decoded AUX cycle/restart period in milliseconds.
+      selector:
+        number:
+          min: 250
+          max: 10000
+          step: 50
+          unit_of_measurement: ms
+
+h1270_upload_animation:
+  name: Upload H1270 animation
+  description: Upload a numbered sequence of 28x28 RGB PNGs to the H1270 matrix.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    directory:
+      required: true
+      selector:
+        text:
+    target_zone:
+      required: true
+      default: main
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+
+h1270_apply_preset:
+  name: Apply H1270 preset
+  description: Apply one of the built-in static or animated H1270 Studio presets.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    preset_id:
+      required: true
+      example: party_confetti
+      selector:
+        text:
+    target_zone:
+      required: true
+      default: both
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+
+h1270_apply_canvas:
+  name: Apply H1270 canvas drawing
+  description: Upload a user-drawn PNG data URL from the H1270 Studio card.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    data_url:
+      required: true
+      selector:
+        text:
+    name:
+      required: false
+      selector:
+        text:
+    target_zone:
+      required: true
+      default: main
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+    preblank:
+      required: false
+      default: true
+      selector:
+        boolean:
+
+h1270_apply_canvas_animation:
+  name: Apply H1270 canvas animation
+  description: Upload multiple user-drawn PNG data URLs as an H1270 animation.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    frames:
+      required: true
+      selector:
+        object:
+    name:
+      required: false
+      selector:
+        text:
+    target_zone:
+      required: true
+      default: main
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+
+
+
+h1270_apply_layers:
+  name: Apply H1270 layered scene
+  description: >-
+    Upload PRIMARY and AUX 28x28 resources together through authenticated BLE-v2 A4.
+    The exact source maps 616 Main pixels; its 76 outer-perimeter coordinates also map
+    one-to-one to the Background halo when that zone is targeted. Non-black AUX pixels
+    replace PRIMARY pixels; black AUX pixels pass PRIMARY through.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    primary_data_url:
+      required: false
+      description: PRIMARY 28x28 PNG data URL. Omit for black.
+      selector:
+        text:
+    aux_data_url:
+      required: false
+      description: AUX 28x28 PNG data URL. Omit for black.
+      selector:
+        text:
+    name:
+      required: false
+      default: scene
+      selector:
+        text:
+    target_zone:
+      required: true
+      default: both
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+    primary_brightness:
+      required: false
+      default: 100
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+    aux_effect:
+      required: false
+      default: 4
+      description: 0 fade/pulse, 1 up, 2 down, 3 left, 4 right, 5 up-left, 6 up-right, 7 down-left, 8 down-right, 9 rotate CW, 10 rotate CCW, 11 static, 12 observed flash/blink, 13 fade in/out.
+      selector:
+        number:
+          min: 0
+          max: 13
+          step: 1
+    aux_speed:
+      required: false
+      default: 76
+      description: 0 static; 1..99 increasing speed; 100 is the decoded special no-visible AUX state.
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+    aux_brightness:
+      required: false
+      default: 100
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+    aux_cycle_ms:
+      required: false
+      default: 10000
+      description: Cycle/restart period confirmed from 250 to 10000 ms.
+      selector:
+        number:
+          min: 250
+          max: 10000
+          step: 50
+          unit_of_measurement: ms
+    preblank:
+      required: false
+      default: true
+      selector:
+        boolean:
+
+
+h1270_zone_control:
+  name: Control H1270 zone locally
+  description: Control Main or Background locally using native zone-addressed brightness, RGB and Kelvin color temperature.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    zone:
+      required: true
+      default: main
+      selector:
+        select:
+          options:
+            - main
+            - background
+    enabled:
+      required: false
+      selector:
+        boolean:
+    rgb:
+      required: false
+      description: RGB color for the whole selected zone.
+      selector:
+        color_rgb:
+    brightness:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+    color_temp_kelvin:
+      description: Native 2700–6500 K color temperature sent only to the selected Main or Background zone.
+      required: false
+      selector:
+        number:
+          min: 2700
+          max: 6500
+          step: 50
+          unit_of_measurement: K
+
+
+h1270_apply_strip:
+  name: Apply H1270 strip drawing
+  description: Apply exactly 12 RGB colors to the physical Background strip sections.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    strip_colors:
+      required: true
+      description: Twelve RGB hex strings in physical bit order 0..11.
+      selector:
+        object:
+    live_update:
+      required: false
+      default: false
+      selector:
+        boolean:
+
+
+h1270_apply_text:
+  name: Apply H1270 text
+  description: Render deterministic pixel text as a static image or scrolling animation.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    text:
+      required: true
+      selector:
+        text:
+    target_zone:
+      required: true
+      default: main
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+    mode:
+      required: true
+      default: static
+      selector:
+        select:
+          options:
+            - static
+            - scroll
+    font:
+      required: true
+      default: pixel_5x7
+      selector:
+        select:
+          options:
+            - pixel_5x7
+            - compact_3x5
+    scale:
+      required: true
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 3
+          step: 1
+    style:
+      required: true
+      default: normal
+      selector:
+        select:
+          options:
+            - normal
+            - bold
+            - outline
+    text_color:
+      required: true
+      default: "#FFFFFF"
+      selector:
+        color_rgb:
+    background_color:
+      required: true
+      default: "#000000"
+      selector:
+        color_rgb:
+    alignment:
+      required: true
+      default: center
+      selector:
+        select:
+          options:
+            - left
+            - center
+            - right
+    scroll_direction:
+      required: true
+      default: left
+      selector:
+        select:
+          options:
+            - left
+            - right
+    scroll_seconds:
+      required: true
+      default: 4.0
+      description: Approximate seconds for one complete text pass. Higher is slower.
+      selector:
+        number:
+          min: 1.0
+          max: 6.0
+          step: 0.25
+          mode: slider
+    letter_spacing:
+      required: true
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 3
+          step: 1
+
+h1270_generate_llm_art:
+  name: Generate H1270 art with LLM
+  description: Ask an ordinary text LLM to generate validated 28x28 pixel code, then apply it as static or animated H1270 content.
+  target:
+    entity:
+      integration: govee_light_local
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    prompt:
+      required: true
+      selector:
+        text:
+    llm_entity:
+      required: false
+      description: ai_task.* or conversation.* entity. Leave empty/auto for the preferred AI Task.
+      selector:
+        entity:
+          domain:
+            - ai_task
+            - conversation
+    animated:
+      required: true
+      default: false
+      selector:
+        boolean:
+    frame_count:
+      required: false
+      default: 6
+      selector:
+        number:
+          min: 2
+          max: 12
+          step: 1
+          mode: slider
+    target_zone:
+      required: true
+      default: both
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+
+h1270_get_llm_entities:
+  name: Get H1270 LLM entities
+  description: Return available AI Task and conversation entities plus their text/image-generation capabilities for H1270 Studio.
+
+h1270_razer_mode:
+  name: H1270 Razer live mode
+  description: Enable or disable the local Razer/DreamView live-stream mode. Enabling stages black first, then powers the lamp on when needed, so the retained normal-light state is not flashed before live output.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    enabled:
+      required: true
+      default: true
+      selector:
+        boolean:
+    preblank:
+      required: false
+      description: Stage both zones black before B1. Disable for protocol diagnostics or seamless reacquisition.
+      selector:
+        boolean:
+    force:
+      required: false
+      default: false
+      description: Re-send the B1 mode packet even when the integration cache already says Razer is enabled.
+      selector:
+        boolean:
+
+h1270_razer_frame:
+  name: Send H1270 Razer live frame
+  description: Send an H1270 B0 diagnostic/live frame over the local Razer channel. Physical isolation testing verifies visible Background output only on slots 0..10; slots 11 and 12 have no verified visible Main effect. B1 itself blanks the normal Main renderer, so Razer B0 is not used by Screen Sync.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    colors:
+      required: true
+      description: RGB colors as #RRGGBB strings or [r,g,b] arrays. Diagnostic callers normally send 13 slots; non-13 input is resampled to 13. Only slots 0..10 are currently verified visible.
+      selector:
+        object:
+    source:
+      required: false
+      selector:
+        text:
+
+h1270_screen_sync_start:
+  name: Start H1270 Screen Sync
+  description: "Arm the persistent local udpraw Screen Sync receiver. HyperHDR and Hyperion are compatible sources. Valid video auto-powers the H1270 when needed, then maps through the proven native H1270 33/05 LAN segments: whole-frame average to Main and 12 ordered perimeter buckets to Background. If Screen Sync powered an initially-off lamp, it returns it to off when video stops or Screen Sync is disarmed. Screen Sync does not enter B1/Razer mode."
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    port:
+      required: false
+      description: Optional compatibility override. When omitted, the H1270 Screen Sync UDP port entity value is used.
+      selector:
+        number:
+          min: 1024
+          max: 65535
+          mode: box
+
+h1270_screen_sync_stop:
+  name: Stop H1270 Screen Sync
+  description: Disarm the Screen Sync udpraw listener. Screen Sync uses native H1270 segment output and does not own a Razer session.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+
+h1270_screen_sync_diagnostics:
+  name: H1270 Screen Sync diagnostics
+  description: Return live Screen Sync receiver/output counters and state without forcing a Home Assistant entity-state update. Useful for performance diagnostics while Screen Sync is running.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+
+
+h1270_apply_media:
+  name: Apply H1270 image or GIF
+  description: Decode a normal image or animated image/GIF to the canonical 28x28 A4 canvas and send it through the verified authenticated Studio upload path. Animated source timing is not preserved; uploaded frames use the device animation cadence.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    media_data_url:
+      required: true
+      description: Image or GIF as a browser data URL. H1270 Studio supplies this automatically and limits browser uploads to 2 MiB so the encoded service call stays within Home Assistant WebSocket limits.
+      selector:
+        text:
+          multiline: true
+    name:
+      required: false
+      selector:
+        text:
+    target_zone:
+      required: true
+      default: both
+      selector:
+        select:
+          options:
+            - main
+            - background
+            - both
+    fit:
+      required: true
+      default: contain
+      selector:
+        select:
+          options:
+            - contain
+            - cover
+            - stretch
+    preblank:
+      required: true
+      default: true
+      selector:
+        boolean:
+
+h1270_draw_mode:
+  name: H1270 Draw mode
+  description: Return Draw Mode state or exit a verified Studio/A4 renderer session. Draw Mode turns on automatically only after authenticated A4 and activation acknowledgements; there is no guessed standalone enter-mode command.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    enabled:
+      required: false
+      description: Set false to exit Draw Mode and restore retained normal rendering. Setting true cannot create Draw Mode without a verified Studio send.
+      selector:
+        boolean:
+
+h1270_draw_mode_config:
+  name: H1270 Draw mode settings
+  description: Configure whether H1270 light entities are marked unavailable while verified Draw Mode renderer ownership is active.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    lights_unavailable:
+      required: false
+      selector:
+        boolean:
+
+h1270_screen_sync_config:
+  name: H1270 Screen Sync settings
+  description: Read or update persisted Screen Sync settings used by the H1270 Sync entities and Studio Tools section.
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          integration: govee_light_local
+    auto_start:
+      required: false
+      selector:
+        boolean:
+    lights_unavailable:
+      required: false
+      selector:
+        boolean:
+    port:
+      required: false
+      selector:
+        number:
+          min: 1024
+          max: 65535
+          mode: box
+    fps:
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 15
+          step: 1
+          mode: box
+h1270_get_devices:
+  name: H1270 Studio devices
+  description: List H1270 Studio targets and their connection status, including lamps in Draw Mode or Screen Sync.

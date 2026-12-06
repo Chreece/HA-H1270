@@ -1,0 +1,117 @@
+{
+  "config": {
+    "abort": {
+      "no_devices_found": "Δεν βρέθηκαν συσκευές Govee στο τοπικό δίκτυο.",
+      "single_instance_allowed": "Το Govee lights local έχει ήδη ρυθμιστεί."
+    },
+    "step": {
+      "confirm": {
+        "title": "Ρύθμιση Govee lights local",
+        "description": "Το Home Assistant βρήκε μία ή περισσότερες συσκευές Govee με ενεργοποιημένο το LAN Control. Να ενεργοποιηθεί ο τοπικός έλεγχος;"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Προηγμένες δυνατότητες Govee",
+        "description": "Η κανονική ανακάλυψη, κατάσταση, ισχύς, φωτεινότητα, RGB και θερμοκρασία χρώματος του H1270 παραμένουν στο τοπικό LAN. Ένα προαιρετικό κλειδί Govee Platform API μπορεί να προσθέσει δυνατότητες που δεν εκτίθενται από το δημόσιο LAN πρωτόκολλο. Το Screen Sync ρυθμίζεται απευθείας από τις οντότητες της συσκευής H1270.",
+        "data": {
+          "api_key": "Κλειδί Govee Platform API"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "Δεν ήταν δυνατή η επαλήθευση του Govee Platform API key."
+    }
+  },
+  "entity": {
+    "light": {
+      "govee_light": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "breathe": "Αναπνοή",
+              "candlelight": "Φως κεριού",
+              "crossing": "Crossing",
+              "dating": "Dating",
+              "energetic": "Energetic",
+              "movie": "Ταινία",
+              "none": "Κανένα",
+              "romantic": "Ρομαντικό",
+              "snowflake": "Νιφάδα",
+              "sunrise": "Ανατολή",
+              "sunset": "Δύση",
+              "twinkle": "Λάμψη"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "screen_sync": {
+        "name": "Screen Sync"
+      },
+      "screen_sync_auto_start": {
+        "name": "Αυτόματη εκκίνηση Screen Sync"
+      },
+      "screen_sync_lights_unavailable": {
+        "name": "Screen Sync: μη διαθέσιμα φώτα"
+      },
+      "draw_mode": {
+        "name": "Λειτουργία ζωγραφικής"
+      },
+      "draw_mode_lights_unavailable": {
+        "name": "Ζωγραφική: μη διαθέσιμα φώτα"
+      }
+    },
+    "number": {
+      "screen_sync_udp_port": {
+        "name": "Θύρα UDP Screen Sync"
+      },
+      "screen_sync_fps": {
+        "name": "Ρυθμός καρέ Screen Sync"
+      }
+    },
+    "sensor": {
+      "screen_sync_status": {
+        "name": "Κατάσταση Screen Sync",
+        "state": {
+          "stopped": "Σταματημένο",
+          "waiting_for_video": "Αναμονή για βίντεο",
+          "waiting_for_lamp": "Αναμονή για τη λάμπα",
+          "receiving_video": "Λήψη βίντεο",
+          "starting": "Εκκίνηση",
+          "error": "Σφάλμα"
+        }
+      },
+      "screen_sync_source": {
+        "name": "Πηγή Screen Sync"
+      },
+      "render_mode": {
+        "name": "Λειτουργία απόδοσης"
+      }
+    },
+    "binary_sensor": {
+      "screen_sync_video": {
+        "name": "Βίντεο Screen Sync"
+      },
+      "razer_mode": {
+        "name": "Λειτουργία Razer"
+      }
+    },
+    "button": {
+      "ble_v2_probe": {
+        "name": "Ανανέωση κατάστασης BLE"
+      }
+    }
+  },
+  "exceptions": {
+    "no_devices_found": {
+      "message": "Δεν βρέθηκαν συσκευές Govee στο τοπικό δίκτυο."
+    },
+    "port_in_use": {
+      "message": "Η θύρα UDP {port} χρησιμοποιείται ήδη."
+    }
+  }
+}
